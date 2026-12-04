@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>একটু Sorry ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 18px 12px;
+    display: grid; place-items: center; overflow-x: hidden;
+    font-family: "Noto Sans Bengali", "Segoe UI", Arial, sans-serif;
+    color: #5b2339;
+    background:
+      radial-gradient(circle at 18% 22%, rgba(255,255,255,.8) 0 2px, transparent 4px),
+      radial-gradient(circle at 80% 70%, rgba(255,190,210,.28), transparent 24%),
+      linear-gradient(145deg, #fff8fa, #ffeef3 55%, #fff6f8);
+  }
+  .card {
+    width: min(100%, 430px); text-align: center;
+    padding: 26px 22px 28px; position: relative;
+    background: rgba(255,255,255,.48);
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 26px;
+    box-shadow: 0 14px 45px rgba(166,65,101,.10);
+    animation: pop .8s ease both;
+  }
+  .hearts {
+    display:flex; justify-content:center; align-items:center; gap:17px;
+    font-size: clamp(48px, 14vw, 70px); line-height:1;
+    margin: 2px 0 28px;
+  }
+  .broken { display:inline-block; animation: wobble 2.2s ease-in-out infinite; }
+  .arrow { font-family:Arial,sans-serif; font-size:.72em; color:#651d3a; }
+  .whole { display:inline-block; animation: beat 1.2s ease-in-out infinite; }
+  h1 {
+    margin: 0 0 18px; color:#df3970; font-size: clamp(42px, 12vw, 54px);
+    font-family: Georgia, "Segoe Script", cursive; font-style:italic;
+    font-weight:700; text-shadow:0 3px 12px rgba(223,57,112,.12);
+  }
+  .message { font-size:16px; line-height:1.95; margin:0 auto 18px; }
+  .question { font-size:19px; font-weight:800; margin:18px 0 24px; }
+  .buttons { display:flex; justify-content:center; gap:13px; flex-wrap:wrap; }
+  button {
+    border:0; border-radius:999px; padding:14px 25px; cursor:pointer;
+    color:white; font-size:15px; font-weight:800;
+    box-shadow:0 7px 18px rgba(208,67,117,.22);
+    transition:transform .2s, filter .2s;
+  }
+  button:active { transform:scale(.96); }
+  #yes { background:linear-gradient(100deg,#ed3e7b,#f36a9c); }
+  #no { background:#8d858b; box-shadow:0 7px 18px rgba(70,50,60,.14); }
+  #reply {
+    display:none; margin:22px auto 0; padding:14px 15px;
+    border-radius:16px; background:rgba(255,255,255,.75);
+    font-size:15px; line-height:1.8; animation:pop .45s ease both;
+  }
+  #reply.show { display:block; }
+  .petal {
+    position:fixed; top:-30px; pointer-events:none; opacity:.55;
+    animation:fall linear infinite; z-index:0;
+  }
+  @keyframes pop { from {opacity:0; transform:translateY(14px) scale(.97)} to {opacity:1;transform:translateY(0) scale(1)} }
+  @keyframes beat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+  @keyframes wobble { 0%,100%{transform:rotate(-7deg)} 50%{transform:rotate(7deg)} }
+  @keyframes fall { to { transform:translateY(110vh) rotate(260deg); opacity:0; } }
+  @media (max-width:360px) {
+    .card { padding:23px 15px; }
+    .message { font-size:15px; }
+    button { padding:13px 19px; }
+  }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="hearts" aria-label="broken heart changing to a whole heart">
+    <span class="broken">💔</span><span class="arrow">➜</span><span class="whole">❤️</span>
+  </div>
+  <h1>Sorry</h1>
+  <p class="message">
+    Jaan,<br>
+    ami jani ami bhul korechi. 🥺<br>
+    Tomar mon kharap korte ami kokhono chai ni.<br>
+    Tumi amar jibone shobcheye dami manush,<br>
+    tai tomake hurt kore ami nijei kosto pacchi.<br>
+    Please amake ekta chance daw. 🌹
+  </p>
+  <p class="question">Amake maaf korbe? 🥺</p>
+  <div class="buttons">
+    <button id="yes" onclick="answerYes()">Haan, korlam 💖</button>
+    <button id="no" onclick="answerNo()">Na 😤</button>
+  </div>
+  <div id="reply" role="status"></div>
+</main>
+<script>
+  function answerYes() {
+    const reply = document.getElementById('reply');
+    reply.innerHTML = 'Thank you, Jaan! ❤️ Ami chesta korbo amar bhul theke shikhte, ar tomar feelings-er aro jotno nite. 🌷';
+    reply.classList.add('show');
+    document.querySelector('.whole').textContent = '💗';
+  }
+  function answerNo() {
+    const reply = document.getElementById('reply');
+    reply.textContent = 'Thik ache. Tomar shomoy nao. Ami tomar decision-ke respect korbo. ❤️';
+    reply.classList.add('show');
+  }
+  const flowers = ['🌸','♡','🌷','💗'];
+  for (let i=0; i<17; i++) {
+    const el = document.createElement('span');
+    el.className = 'petal';
+    el.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (13+Math.random()*15)+'px';
+    el.style.animationDuration = (8+Math.random()*8)+'s';
+    el.style.animationDelay = (-Math.random()*12)+'s';
+    document.body.appendChild(el);
+  }
+</script>
+</body>
+</html>
